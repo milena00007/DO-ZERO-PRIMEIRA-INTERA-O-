@@ -1,370 +1,451 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Central Digital</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
+    <title>Central Digital</title>
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-body{
-    background:#101820;
-    color:white;
-}
+        body {
+            background: #101820;
+            color: white;
+        }
 
-header{
-    background:#0b1117;
-    padding:25px;
-    text-align:center;
-    border-bottom:4px solid #00bfff;
-}
+        header {
+            background: #0b1117;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 4px solid #00bfff;
+        }
 
-header h1{
-    font-size:42px;
-}
+        header h1 {
+            font-size: 42px;
+        }
 
-header p{
-    margin-top:10px;
-    color:#bbbbbb;
-}
+        header p {
+            margin-top: 10px;
+            color: #bbbbbb;
+        }
 
-nav{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    background:#15222f;
-    padding:15px;
-}
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            background: #15222f;
+            padding: 15px;
+        }
 
-nav a{
-    color:white;
-    text-decoration:none;
-    font-weight:bold;
-    transition:.3s;
-}
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
 
-nav a:hover{
-    color:#00bfff;
-}
+        nav a:hover {
+            color: #00bfff;
+        }
 
-.banner{
-    text-align:center;
-    padding:60px;
-    background:linear-gradient(90deg,#004e92,#000428);
-}
+        .banner {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(90deg, #004e92, #000428);
+        }
 
-.banner h2{
-    font-size:40px;
-}
+        .banner h2 {
+            font-size: 40px;
+        }
 
-.banner p{
-    margin-top:20px;
-    font-size:18px;
-}
+        .banner p {
+            margin-top: 20px;
+            font-size: 18px;
+        }
 
-.banner button{
-    margin-top:30px;
-    padding:15px 30px;
-    background:#00bfff;
-    border:none;
-    color:white;
-    font-size:18px;
-    cursor:pointer;
-    border-radius:8px;
-}
+        .banner button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: #00bfff;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
 
-.container{
-    width:90%;
-    margin:auto;
-    padding:50px 0;
-}
+        .banner button:hover {
+            background: #009acd;
+            transform: scale(1.05);
+        }
 
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
-}
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 50px 0;
+        }
 
-.card{
-    background:#1b2b38;
-    padding:25px;
-    border-radius:10px;
-    transition:.3s;
-}
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
 
-.card:hover{
-    transform:translateY(-8px);
-    background:#243948;
-}
+        .card {
+            background: #1b2b38;
+            padding: 25px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
 
-.card h3{
-    margin-bottom:15px;
-}
+        .card:hover {
+            transform: translateY(-8px);
+            background: #243948;
+        }
 
-.card p{
-    margin-bottom:20px;
-}
+        .card h3 {
+            margin-bottom: 15px;
+        }
 
-.card button{
-    padding:10px 20px;
-    background:#00bfff;
-    color:white;
-    border:none;
-    cursor:pointer;
-    border-radius:5px;
-}
+        .card p {
+            margin-bottom: 20px;
+            color: #dddddd;
+            line-height: 1.5;
+        }
 
-.painel{
-    margin-top:60px;
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:20px;
-}
+        .card button {
+            padding: 10px 20px;
+            background: #00bfff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
 
-.info{
-    background:#1b2b38;
-    text-align:center;
-    padding:30px;
-    border-radius:10px;
-}
+        .card button:hover {
+            background: #009acd;
+        }
 
-.info h2{
-    font-size:40px;
-    color:#00bfff;
-}
+        .painel {
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
 
-.formulario{
-    margin-top:60px;
-    background:#1b2b38;
-    padding:30px;
-    border-radius:10px;
-}
+        .info {
+            background: #1b2b38;
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+        }
 
-input,textarea{
-    width:100%;
-    padding:12px;
-    margin-top:10px;
-    margin-bottom:20px;
-    border:none;
-    border-radius:5px;
-}
+        .info h2 {
+            font-size: 40px;
+            color: #00bfff;
+        }
 
-textarea{
-    height:120px;
-}
+        .info p {
+            margin-top: 8px;
+        }
 
-form button{
-    padding:15px 30px;
-    background:#00bfff;
-    border:none;
-    color:white;
-    cursor:pointer;
-}
+        .formulario {
+            margin-top: 60px;
+            background: #1b2b38;
+            padding: 30px;
+            border-radius: 10px;
+        }
 
-footer{
-    margin-top:60px;
-    background:#0b1117;
-    text-align:center;
-    padding:30px;
-}
+        .formulario h2 {
+            margin-bottom: 20px;
+        }
 
-@media(max-width:900px){
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
 
-.painel{
-    grid-template-columns:repeat(2,1fr);
-}
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
 
-}
+        form button {
+            padding: 15px 30px;
+            background: #00bfff;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
 
-@media(max-width:600px){
+        form button:hover {
+            background: #009acd;
+        }
 
-nav{
-    flex-direction:column;
-    text-align:center;
-}
+        footer {
+            margin-top: 60px;
+            background: #0b1117;
+            text-align: center;
+            padding: 30px;
+            color: #bbbbbb;
+        }
 
-.painel{
-    grid-template-columns:1fr;
-}
+        @media (max-width: 900px) {
+            .painel {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
 
-.banner h2{
-    font-size:28px;
-}
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 32px;
+            }
 
-}
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
 
-</style>
+            .painel {
+                grid-template-columns: 1fr;
+            }
 
+            .banner {
+                padding: 50px 20px;
+            }
+
+            .banner h2 {
+                font-size: 28px;
+            }
+
+            .banner p {
+                font-size: 16px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-<h1>Central Digital</h1>
-<p>Projeto completo feito apenas com HTML CSS e JavaScript</p>
-</header>
+    <header>
+        <h1>Central Digital</h1>
+        <p>Projeto completo feito apenas com HTML, CSS e JavaScript</p>
+    </header>
 
-<nav>
-<a href="#">Inicio</a>
-<a href="#">Servicos</a>
-<a href="#">Projetos</a>
-<a href="#">Equipe</a>
-<a href="#">Contato</a>
-</nav>
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#contato">Contato</a>
+    </nav>
 
-<section class="banner">
+    <section class="banner" id="inicio">
+        <h2>Bem-vindo</h2>
 
-<h2>Bem vindo</h2>
+        <p>
+            Explore um exemplo de página completa com layout moderno,
+            cards, painel, formulário e elementos interativos.
+        </p>
 
-<p>
-Explore um exemplo de pagina completa com layout moderno,
-cards, painel, formulario e elementos interativos.
-</p>
+        <button type="button" onclick="boasVindas()">
+            Entrar
+        </button>
+    </section>
 
-<button onclick="boasVindas()">Entrar</button>
+    <main class="container">
 
-</section>
+        <section class="grid" id="servicos">
 
-<div class="container">
+            <div class="card">
+                <h3>Site Responsivo</h3>
+                <p>
+                    Layout que funciona em computador, tablet e celular.
+                </p>
+                <button type="button" onclick="verProjeto('Site Responsivo')">
+                    Ver
+                </button>
+            </div>
 
-<div class="grid">
+            <div class="card">
+                <h3>Dashboard</h3>
+                <p>
+                    Painéis com dados atualizados automaticamente.
+                </p>
+                <button type="button" onclick="verProjeto('Dashboard')">
+                    Ver
+                </button>
+            </div>
 
-<div class="card">
-<h3>Site Responsivo</h3>
-<p>Layout que funciona em computador tablet e celular.</p>
-<button onclick="comprar()">Ver</button>
-</div>
+            <div class="card">
+                <h3>Loja Virtual</h3>
+                <p>
+                    Modelo de e-commerce com catálogo e carrinho.
+                </p>
+                <button type="button" onclick="verProjeto('Loja Virtual')">
+                    Ver
+                </button>
+            </div>
 
-<div class="card">
-<h3>Dashboard</h3>
-<p>Paineis com dados atualizados automaticamente.</p>
-<button onclick="comprar()">Ver</button>
-</div>
+            <div class="card">
+                <h3>Sistema</h3>
+                <p>
+                    Cadastro, login e gerenciamento de usuários.
+                </p>
+                <button type="button" onclick="verProjeto('Sistema')">
+                    Ver
+                </button>
+            </div>
 
-<div class="card">
-<h3>Loja Virtual</h3>
-<p>Modelo de ecommerce com catalogo e carrinho.</p>
-<button onclick="comprar()">Ver</button>
-</div>
+            <div class="card">
+                <h3>Aplicativo</h3>
+                <p>
+                    Interface inspirada em aplicativos modernos.
+                </p>
+                <button type="button" onclick="verProjeto('Aplicativo')">
+                    Ver
+                </button>
+            </div>
 
-<div class="card">
-<h3>Sistema</h3>
-<p>Cadastro login e gerenciamento de usuarios.</p>
-<button onclick="comprar()">Ver</button>
-</div>
+            <div class="card">
+                <h3>Portfólio</h3>
+                <p>
+                    Página para apresentar projetos profissionais.
+                </p>
+                <button type="button" onclick="verProjeto('Portfólio')">
+                    Ver
+                </button>
+            </div>
 
-<div class="card">
-<h3>Aplicativo</h3>
-<p>Interface inspirada em aplicativos modernos.</p>
-<button onclick="comprar()">Ver</button>
-</div>
+        </section>
 
-<div class="card">
-<h3>Portfolio</h3>
-<p>Pagina para apresentar projetos profissionais.</p>
-<button onclick="comprar()">Ver</button>
-</div>
+        <section class="painel" id="projetos">
 
-</div>
+            <div class="info">
+                <h2 id="a">0</h2>
+                <p>Usuários</p>
+            </div>
 
-<div class="painel">
+            <div class="info">
+                <h2 id="b">0</h2>
+                <p>Projetos</p>
+            </div>
 
-<div class="info">
-<h2 id="a">100</h2>
-<p>Usuarios</p>
-</div>
+            <div class="info">
+                <h2 id="c">0</h2>
+                <p>Clientes</p>
+            </div>
 
-<div class="info">
-<h2 id="b">250</h2>
-<p>Projetos</p>
-</div>
+            <div class="info">
+                <h2 id="d">0</h2>
+                <p>Downloads</p>
+            </div>
 
-<div class="info">
-<h2 id="c">50</h2>
-<p>Clientes</p>
-</div>
+        </section>
 
-<div class="info">
-<h2 id="d">500</h2>
-<p>Downloads</p>
-</div>
+        <section class="formulario" id="contato">
 
-</div>
+            <h2>Contato</h2>
 
-<div class="formulario">
+            <form onsubmit="enviar(event)">
 
-<h2>Contato</h2>
+                <label for="nome">Nome</label>
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Digite seu nome"
+                    required
+                >
 
-<form onsubmit="enviar(event)">
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Digite seu e-mail"
+                    required
+                >
 
-<input type="text" placeholder="Nome" required>
+                <label for="mensagem">Mensagem</label>
+                <textarea
+                    id="mensagem"
+                    placeholder="Digite sua mensagem"
+                    required
+                ></textarea>
 
-<input type="email" placeholder="Email" required>
+                <button type="submit">
+                    Enviar
+                </button>
 
-<textarea placeholder="Mensagem"></textarea>
+            </form>
 
-<button>Enviar</button>
+        </section>
 
-</form>
+    </main>
 
-</div>
+    <footer id="equipe">
+        <p>Central Digital &copy; 2026</p>
+    </footer>
 
-</div>
+    <script>
+        function boasVindas() {
+            alert("Bem-vindo ao sistema!");
+        }
 
-<footer>
+        function verProjeto(nome) {
+            alert("Você selecionou: " + nome);
+        }
 
-<p>Central Digital 2026</p>
+        function enviar(event) {
+            event.preventDefault();
 
-</footer>
+            const nome = document.getElementById("nome").value;
 
-<script>
+            alert(
+                "Mensagem enviada com sucesso, " +
+                nome +
+                "!"
+            );
 
-function boasVindas(){
-    alert("Bem vindo ao sistema.");
-}
+            event.target.reset();
+        }
 
-function comprar(){
-    alert("Funcao em desenvolvimento.");
-}
+        function animar(id, valor) {
+            let numero = 0;
 
-function enviar(e){
-    e.preventDefault();
-    alert("Mensagem enviada com sucesso.");
-}
+            const intervalo = setInterval(function () {
+                numero++;
 
-function animar(id,valor){
+                document.getElementById(id).textContent = numero;
 
-let numero=0;
+                if (numero >= valor) {
+                    clearInterval(intervalo);
+                }
+            }, 10);
+        }
 
-let intervalo=setInterval(function(){
-
-numero++;
-
-document.getElementById(id).innerHTML=numero;
-
-if(numero>=valor){
-
-clearInterval(intervalo);
-
-}
-
-},10);
-
-}
-
-animar("a",100);
-animar("b",250);
-animar("c",50);
-animar("d",500);
-
-</script>
+        animar("a", 100);
+        animar("b", 250);
+        animar("c", 50);
+        animar("d", 500);
+    </script>
 
 </body>
 </html>
